@@ -8,8 +8,8 @@ const content = {
     title: "Más allá del sonido",
     intro: "Una mirada íntima al universo creativo de DACA, entre instrumentos, melodías y momentos de exploración musical.",
     sessionLabel: "Sesiones musicales",
-    comingSoon: "Las primeras sesiones llegarán pronto.",
-    closing: "Hay emociones que solo encuentran su voz a través del arte."
+    closing: "Hay emociones que solo encuentran su voz a través del arte.",
+    unsupported: "Tu navegador no admite la reproducción de este vídeo."
   },
 
   en: {
@@ -17,14 +17,33 @@ const content = {
     title: "Beyond the Sound",
     intro: "An intimate look into DACA's creative universe, through instruments, melodies, and moments of musical exploration.",
     sessionLabel: "Music sessions",
-    comingSoon: "The first music sessions are coming soon.",
-    closing: "Some emotions only find their voice through art."
+    closing: "Some emotions only find their voice through art.",
+    unsupported: "Your browser does not support video playback."
   }
 };
 
 const t = lang === "en" ? content.en : content.es;
 
-const videos = [];
+const videos = [
+  {
+    src: "/videos/session-01.mp4",
+    poster: "/videos/session-01.jpg",
+    titleEs: "Sesión I",
+    titleEn: "Session I",
+    descriptionEs: "Un momento dentro del universo musical de DACA.",
+    descriptionEn: "A moment inside DACA's musical universe.",
+    duration: "0:28"
+  },
+  {
+    src: "/videos/session-02.mp4",
+    poster: "/videos/session-02.jpg",
+    titleEs: "Sesión II",
+    titleEn: "Session II",
+    descriptionEs: "Una mirada al proceso de creación musical independiente.",
+    descriptionEn: "A glimpse into the independent music creation process.",
+    duration: "0:45"
+  }
+];
 ---
 
 <main class="videos-page">
@@ -43,39 +62,53 @@ const videos = [];
 
     <div class="gold-line"></div>
 
-    {videos.length > 0 ? (
-      <div class="video-grid">
-        {videos.map((video) => (
-          <article class="video-card">
+    <div class="video-grid">
+
+      {videos.map((video) => (
+        <article class="video-card">
+
+          <div class="video-container">
 
             <video
               controls
               playsinline
               preload="none"
               poster={video.poster}
+              aria-label={lang === "en" ? video.titleEn : video.titleEs}
             >
               <source src={video.src} type="video/mp4" />
+
+              {t.unsupported}
             </video>
 
-            <div class="video-info">
+          </div>
+
+          <div class="video-info">
+
+            <div class="video-heading">
+
               <h2>
                 {lang === "en" ? video.titleEn : video.titleEs}
               </h2>
 
-              <p>
-                {lang === "en" ? video.descriptionEn : video.descriptionEs}
-              </p>
+              <span class="duration">
+                {video.duration}
+              </span>
+
             </div>
 
-          </article>
-        ))}
-      </div>
-    ) : (
-      <div class="placeholder">
-        <span class="play-symbol" aria-hidden="true">▷</span>
-        <p>{t.comingSoon}</p>
-      </div>
-    )}
+            <p>
+              {lang === "en"
+                ? video.descriptionEn
+                : video.descriptionEs}
+            </p>
+
+          </div>
+
+        </article>
+      ))}
+
+    </div>
 
   </section>
 
@@ -85,6 +118,22 @@ const videos = [];
   </section>
 
 </main>
+
+<script>
+  const videos = document.querySelectorAll<HTMLVideoElement>(
+    ".video-card video"
+  );
+
+  videos.forEach((currentVideo) => {
+    currentVideo.addEventListener("play", () => {
+      videos.forEach((otherVideo) => {
+        if (otherVideo !== currentVideo) {
+          otherVideo.pause();
+        }
+      });
+    });
+  });
+</script>
 
 <style>
   .videos-page {
@@ -129,12 +178,19 @@ const videos = [];
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
   }
 
   .video-card {
     border: 1px solid rgba(216, 185, 138, 0.2);
     background: #141814;
     overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .video-container {
+    background: #050705;
   }
 
   .video-card video {
@@ -150,39 +206,30 @@ const videos = [];
     padding: 28px;
   }
 
+  .video-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
   .video-info h2 {
     font-size: 28px;
     font-weight: normal;
-    margin: 0 0 16px;
+    margin: 0;
+  }
+
+  .duration {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #d8b98a;
   }
 
   .video-info p {
     font-size: 18px;
     line-height: 1.6;
     color: #b8ada0;
-  }
-
-  .placeholder {
-    border: 1px solid rgba(216, 185, 138, 0.2);
-    background: linear-gradient(
-      135deg,
-      rgba(216, 185, 138, 0.04),
-      rgba(15, 18, 15, 0)
-    );
-    padding: 100px 30px;
-    text-align: center;
-  }
-
-  .play-symbol {
-    font-size: 64px;
-    color: #d8b98a;
-    font-weight: normal;
-  }
-
-  .placeholder p {
-    font-size: 24px;
-    color: #b8ada0;
-    font-style: italic;
+    margin: 16px 0 0;
   }
 
   .closing {
@@ -221,6 +268,7 @@ const videos = [];
     .video-grid {
       grid-template-columns: 1fr;
       gap: 32px;
+      max-width: 430px;
     }
 
     .videos-intro {
@@ -235,14 +283,6 @@ const videos = [];
 
     .intro {
       font-size: 21px;
-    }
-
-    .placeholder {
-      padding: 70px 20px;
-    }
-
-    .placeholder p {
-      font-size: 20px;
     }
 
     .video-info {
