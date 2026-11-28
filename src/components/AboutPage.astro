@@ -1,0 +1,175 @@
+
+---
+const { lang = "es" } = Astro.props;
+
+const content = {
+  es: {
+    label: "Sobre la artista",
+    title: "Sobre DACA",
+
+    intro: "DACA es el proyecto artístico de una cantante, compositora, multiinstrumentista y productora independiente colombiana.",
+
+    story: [
+      "Después de muchos años viviendo en la ciudad, DACA encontró en la selva colombiana y en los paisajes vivos de su país una profunda fuente de inspiración.",
+
+      "Su música explora el encuentro entre la voz, las texturas orgánicas, la memoria, la naturaleza y las emociones. Cada composición nace de un proceso creativo íntimo en el que ella misma escribe, interpreta y produce sus canciones.",
+
+      "A través de la música alternativa, el indie y la experimentación sonora, DACA busca transmitir aquello que las palabras no siempre alcanzan a expresar."
+    ],
+
+    imageAlt: "Canoa en un río rodeado de naturaleza"
+  },
+
+  en: {
+    label: "About the artist",
+    title: "About DACA",
+
+    intro: "DACA is the artistic project of an independent Colombian singer, composer, multi-instrumentalist, and music producer.",
+
+    story: [
+      "After many years living in the city, DACA found a profound source of inspiration in the Colombian jungle and the living landscapes of her country.",
+
+      "Her music explores the meeting point between voice, organic textures, memory, nature, and emotion. Each composition emerges from an intimate creative process in which she writes, performs, and produces her own songs.",
+
+      "Through alternative music, indie influences, and sonic experimentation, DACA seeks to express what words cannot always hold."
+    ],
+
+    imageAlt: "Canoe on a river surrounded by nature"
+  }
+};
+
+const t = lang === "en" ? content.en : content.es;
+---
+
+<main>
+  <section class="about-intro">
+    <p class="section-label">{t.label}</p>
+
+    <h1>{t.title}</h1>
+
+    <p class="intro">
+      {t.intro}
+    </p>
+  </section>
+
+  <section class="about-image">
+    <img
+      src="/river-canoe.jpg"
+      alt={t.imageAlt}
+      loading="lazy"
+    />
+  </section>
+
+  <section class="about-story">
+    {t.story.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+  </section>
+</main>
+
+<style>
+  .about-intro {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 160px 24px 80px;
+  }
+
+  .section-label {
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: #d8b98a;
+  }
+
+  h1 {
+    font-size: 96px;
+    line-height: 0.95;
+    margin: 18px 0 32px;
+  }
+
+  .intro {
+    font-size: 32px;
+    line-height: 1.45;
+    max-width: 850px;
+    margin: 0;
+  }
+
+  .about-image {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 90px;
+  }
+
+  .about-image img {
+    width: 100%;
+    height: 680px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+
+  .about-story {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 24px 130px;
+  }
+
+  .about-story p {
+    font-size: 26px;
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 800px) {
+    .about-intro {
+      padding-top: 140px;
+    }
+
+    h1 {
+      font-size: 62px;
+    }
+
+    .intro {
+      font-size: 24px;
+    }
+
+    .about-image img {
+      height: 460px;
+    }
+
+    .about-story p {
+      font-size: 22px;
+    }
+  }
+
+  @media (max-width: 430px) {
+    .about-intro {
+      padding: 140px 24px 48px;
+    }
+
+    h1 {
+      font-size: 48px;
+      line-height: 1.05;
+    }
+
+    .intro {
+      font-size: 22px;
+    }
+
+    .about-image {
+      padding-bottom: 48px;
+    }
+
+    .about-image img {
+      height: 380px;
+    }
+
+    .about-story {
+      padding-bottom: 80px;
+    }
+
+    .about-story p {
+      font-size: 20px;
+    }
+  }
+</style>

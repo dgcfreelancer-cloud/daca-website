@@ -1,0 +1,215 @@
+
+---
+const { lang = "es" } = Astro.props;
+
+const content = {
+  es: {
+    label: "Música",
+    title: "Próximamente",
+    intro: "Las primeras creaciones sonoras de DACA están tomando forma.",
+
+    releaseLabel: "Primeros lanzamientos",
+    releaseTitle: "El comienzo de un universo sonoro.",
+
+    description: "Composiciones de música alternativa inspiradas en los ríos, los bosques, los sueños, la memoria y los paisajes colombianos.",
+
+    platforms: "Pronto podrás descubrir la música de DACA en Spotify, YouTube, Bandcamp y otras plataformas digitales.",
+
+    closing: "Música que nace de lo íntimo y encuentra su camino hacia los demás."
+  },
+
+  en: {
+    label: "Music",
+    title: "Coming Soon",
+    intro: "The first sonic creations of DACA are taking shape.",
+
+    releaseLabel: "First releases",
+    releaseTitle: "The beginning of a sonic universe.",
+
+    description: "Alternative music compositions inspired by rivers, forests, dreams, memory, and the Colombian landscape.",
+
+    platforms: "Soon, you will be able to discover DACA's music on Spotify, YouTube, Bandcamp, and other digital platforms.",
+
+    closing: "Music born from within, finding its way to others."
+  }
+};
+
+const t = lang === "en" ? content.en : content.es;
+---
+
+<main class="music-page">
+
+  <section class="music-intro">
+    <p class="section-label">{t.label}</p>
+
+    <h1>{t.title}</h1>
+
+    <p class="intro">{t.intro}</p>
+  </section>
+
+  <section class="release-card">
+
+    <p class="section-label">{t.releaseLabel}</p>
+
+    <h2>{t.releaseTitle}</h2>
+
+    <div class="gold-line"></div>
+
+    <p>{t.description}</p>
+
+    <p>{t.platforms}</p>
+
+  </section>
+
+  <section class="closing">
+    <p>{t.closing}</p>
+    <span>DACA</span>
+  </section>
+
+</main>
+
+<style>
+  .music-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 160px 24px 100px;
+  }
+
+  .music-intro {
+    margin-bottom: 70px;
+  }
+
+  .section-label {
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #d8b98a;
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 90px;
+    line-height: 1.05;
+    font-weight: normal;
+    margin: 20px 0 30px;
+  }
+
+  .intro {
+    font-size: 28px;
+    line-height: 1.6;
+    max-width: 750px;
+  }
+
+  .release-card {
+    border: 1px solid rgba(216, 185, 138, 0.25);
+    background: linear-gradient(
+      135deg,
+      rgba(216, 185, 138, 0.06),
+      rgba(15, 18, 15, 0)
+    );
+    padding: 60px;
+  }
+
+  .release-card h2 {
+    font-size: 42px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 24px 0;
+  }
+
+  .release-card p {
+    font-size: 22px;
+    line-height: 1.7;
+  }
+
+  .release-card .section-label {
+    font-size: 13px;
+  }
+
+  .gold-line {
+    width: 65px;
+    height: 1px;
+    background: #d8b98a;
+    margin: 30px 0;
+  }
+
+  .closing {
+    text-align: center;
+    padding: 90px 20px 20px;
+  }
+
+  .closing p {
+    font-size: 26px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #b8ada0;
+    max-width: 650px;
+    margin: 0 auto 30px;
+  }
+
+  .closing span {
+    font-size: 13px;
+    letter-spacing: 7px;
+    color: #d8b98a;
+  }
+
+  @media (max-width: 800px) {
+    .music-page {
+      padding: 140px 24px 80px;
+    }
+
+    h1 {
+      font-size: 62px;
+    }
+
+    .intro {
+      font-size: 24px;
+    }
+
+    .release-card {
+      padding: 32px;
+    }
+
+    .release-card h2 {
+      font-size: 34px;
+    }
+
+    .release-card p {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-width: 430px) {
+    h1 {
+      font-size: 44px;
+      overflow-wrap: anywhere;
+    }
+
+    .intro {
+      font-size: 21px;
+    }
+
+    .music-intro {
+      margin-bottom: 40px;
+    }
+
+    .release-card {
+      padding: 24px;
+    }
+
+    .release-card h2 {
+      font-size: 29px;
+    }
+
+    .release-card p {
+      font-size: 18px;
+    }
+
+    .closing {
+      padding: 60px 0 20px;
+    }
+
+    .closing p {
+      font-size: 22px;
+    }
+  }
+</style>

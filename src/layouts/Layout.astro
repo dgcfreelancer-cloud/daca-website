@@ -1,24 +1,362 @@
+
 ---
-const { title = "DACA | Alternative Music Artist" } = Astro.props;
+const isEnglish = Astro.url.pathname === "/en" ||
+  Astro.url.pathname.startsWith("/en/");
+
+const lang = isEnglish ? "en" : "es";
+
+const siteUrl = "https://daca-music.com";
+
+const { title = isEnglish
+  ? "DACA | Alternative Music Artist"
+  : "DACA | Artista de música alternativa"
+} = Astro.props;
+
+const socialLinks = {
+  instagram: "https://www.instagram.com/daquidaca/",
+  tiktok: "https://www.tiktok.com/@daquidaca",
+  youtube: "https://www.youtube.com/@DACA-MUSIC",
+  facebook: "https://www.facebook.com/share/1Msep7Bo4G/?mibextid=wwXIfr",
+  spotify: "",
+  itunes: ""
+};
+
+const comingSoon = isEnglish
+  ? "Coming soon"
+  : "Próximamente";
+
+const pages = [
+  {
+    es: "/",
+    en: "/en/",
+    esLabel: "Inicio",
+    enLabel: "Home",
+    esDescription: "Descubre el universo musical de DACA, artista independiente colombiana, cantante, compositora y multiinstrumentista. Música alternativa inspirada en la naturaleza.",
+    enDescription: "Discover the musical universe of DACA, an independent Colombian singer, songwriter and multi-instrumentalist creating alternative music inspired by nature."
+  },
+  {
+    es: "/sobre-daca",
+    en: "/en/about",
+    esLabel: "Sobre DACA",
+    enLabel: "About",
+    esDescription: "Conoce la historia de DACA, artista colombiana independiente que compone, interpreta y produce su propia música, inspirada en la naturaleza y las experiencias humanas.",
+    enDescription: "Discover the story of DACA, an independent Colombian artist who writes, performs and produces her own music, inspired by nature and human experiences."
+  },
+  {
+    es: "/musica",
+    en: "/en/music",
+    esLabel: "Música",
+    enLabel: "Music",
+    esDescription: "Explora la música original de DACA, un universo de sonidos alternativos, indie y experimentales inspirados en la naturaleza, la memoria y las emociones.",
+    enDescription: "Explore DACA's original music, a universe of alternative, indie and experimental sounds inspired by nature, memory and emotions."
+  },
+  {
+    es: "/videos",
+    en: "/en/videos",
+    esLabel: "Vídeos",
+    enLabel: "Videos",
+    esDescription: "Descubre las sesiones musicales, interpretaciones y procesos creativos de DACA, artista independiente colombiana.",
+    enDescription: "Discover music sessions, performances and creative processes by DACA, an independent Colombian music artist."
+  },
+  {
+    es: "/galeria",
+    en: "/en/gallery",
+    esLabel: "Galería",
+    enLabel: "Gallery",
+    esDescription: "Explora el universo visual de DACA a través de fotografías de naturaleza, paisajes colombianos, experiencias personales y momentos de creación musical.",
+    enDescription: "Explore DACA's visual universe through photographs of nature, Colombian landscapes, personal experiences and moments of musical creation."
+  },
+  {
+    es: "/contacto",
+    en: "/en/contact",
+    esLabel: "Contacto",
+    enLabel: "Contact",
+    esDescription: "Contacta al equipo de DACA para colaboraciones artísticas, presentaciones, entrevistas, propuestas creativas y consultas profesionales.",
+    enDescription: "Contact DACA's team for artistic collaborations, live performances, interviews, creative proposals and professional inquiries."
+  }
+];
+
+const normalize = (path) =>
+  path.replace(/\/+$/, "") || "/";
+
+const currentPage = pages.find(
+  (page) =>
+    normalize(page[lang]) === normalize(Astro.url.pathname)
+) || pages[0];
+
+const homeUrl = isEnglish ? "/en/" : "/";
+
+const description = isEnglish
+  ? currentPage.enDescription
+  : currentPage.esDescription;
+
+const canonicalUrl = new URL(
+  currentPage[lang],
+  siteUrl
+).href;
+
+const spanishUrl = new URL(
+  currentPage.es,
+  siteUrl
+).href;
+
+const englishUrl = new URL(
+  currentPage.en,
+  siteUrl
+).href;
+
+const socialImage = new URL(
+  "/hero.jpg",
+  siteUrl
+).href;
+
+const socialImageAlt = isEnglish
+  ? "Wildflowers and mountains from DACA's visual universe"
+  : "Flores silvestres y montañas del universo visual de DACA";
+
+const artistDescription = isEnglish
+  ? pages[0].enDescription
+  : pages[0].esDescription;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${siteUrl}/#artist`,
+  "name": "DACA",
+  "url": new URL(homeUrl, siteUrl).href,
+  "description": artistDescription,
+  "jobTitle": isEnglish
+    ? "Independent Music Artist"
+    : "Artista musical independiente",
+  "nationality": {
+    "@type": "Country",
+    "name": "Colombia"
+  },
+  "knowsAbout": [
+    "Alternative Music",
+    "Indie Music",
+    "Songwriting",
+    "Music Production",
+    "Musical Performance"
+  ],
+  "sameAs": Object.values(socialLinks).filter(Boolean)
+};
+
+const platforms = [
+  {
+    name: "Instagram",
+    url: socialLinks.instagram,
+    path: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"
+  },
+  {
+    name: "TikTok",
+    url: socialLinks.tiktok,
+    path: "M16.6 0c.4 3.4 2.3 5.4 5.6 5.6v3.9c-1.9.2-3.6-.4-5.6-1.6v7.4c0 9.4-10.3 12.3-14.4 5.6C-.5 16.5 1.2 8.8 9.9 8.5v4.1c-.7.1-1.4.3-2 .6-1.9.7-3 2-2.7 4.2.6 4.3 8.5 5.6 7.8-2.8V0z"
+  },
+  {
+    name: "YouTube",
+    url: socialLinks.youtube,
+    path: "M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"
+  },
+  {
+    name: "Facebook",
+    url: socialLinks.facebook,
+    path: "M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 1-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"
+  },
+  {
+    name: "Spotify",
+    url: socialLinks.spotify,
+    path: "M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.4-1.1a.75.75 0 0 1-.35-1.46c4.5-1.1 8.4-.6 11.5 1.3.35.2.46.66.25 1.01zm1.47-3.28a.94.94 0 0 1-1.29.31c-3.2-1.97-8.08-2.54-11.87-1.39a.94.94 0 0 1-.55-1.8c4.33-1.31 9.71-.68 13.4 1.59.44.27.58.85.31 1.29zm.13-3.42C15.26 8.32 8.93 8.11 5.27 9.22a1.13 1.13 0 0 1-.66-2.16c4.2-1.28 11.19-1.03 15.64 1.61a1.13 1.13 0 0 1-1.15 1.93z"
+  },
+  {
+    name: "iTunes",
+    url: socialLinks.itunes,
+    path: "M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5 5v12c0 1.5-1.5 2.5-3 2.5-1.4 0-2.5-.8-2.5-2s1.2-2.2 2.7-2.2c.4 0 .7 0 1 .1V9l-6 1.5v8c0 1.5-1.5 2.5-3 2.5-1.4 0-2.5-.8-2.5-2s1.2-2.2 2.7-2.2c.4 0 .7 0 1 .1V7.5L17 5z"
+  }
+];
 ---
 
-<html lang="en">
+<!DOCTYPE html>
+<html lang={lang}>
   <head>
-    <title>{title}</title>
+
+    <!-- Basic SEO -->
+
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>{title}</title>
+
+    <meta
+      name="description"
+      content={description}
+    />
+
+    <meta name="author" content="DACA" />
+
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large"
+    />
+
+    <meta
+      name="theme-color"
+      content="#0f120f"
+    />
+
+    <!-- Canonical URL -->
+
+    <link
+      rel="canonical"
+      href={canonicalUrl}
+    />
+
+    <!-- Multilingual SEO -->
+
+    <link
+      rel="alternate"
+      hreflang="es"
+      href={spanishUrl}
+    />
+
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={englishUrl}
+    />
+
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={spanishUrl}
+    />
+
+    <!-- Open Graph -->
+
+    <meta property="og:type" content="website" />
+
+    <meta property="og:site_name" content="DACA" />
+
+    <meta property="og:title" content={title} />
+
+    <meta
+      property="og:description"
+      content={description}
+    />
+
+    <meta
+      property="og:url"
+      content={canonicalUrl}
+    />
+
+    <meta
+      property="og:image"
+      content={socialImage}
+    />
+
+    <meta
+      property="og:image:alt"
+      content={socialImageAlt}
+    />
+
+    <meta
+      property="og:locale"
+      content={isEnglish ? "en_US" : "es_CO"}
+    />
+
+    <meta
+      property="og:locale:alternate"
+      content={isEnglish ? "es_CO" : "en_US"}
+    />
+
+    <!-- Social media cards -->
+
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content={title}
+    />
+
+    <meta
+      name="twitter:description"
+      content={description}
+    />
+
+    <meta
+      name="twitter:image"
+      content={socialImage}
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content={socialImageAlt}
+    />
+
+    <!-- Artist structured data -->
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+
+    <!-- Sitemap -->
+
+    <link
+      rel="sitemap"
+      href="/sitemap-index.xml"
+    />
+
   </head>
 
   <body>
     <header>
-      <nav>
-        <a class="logo" href="/">DACA</a>
+      <nav aria-label={isEnglish ? "Main navigation" : "Menú principal"}>
+
+        <a class="logo" href={homeUrl}>DACA</a>
+
         <div class="nav-links">
-          <a href="/about">About</a>
-          <a href="/music">Music</a>
-          <a href="/videos">Videos</a>
-          <a href="/gallery">Gallery</a>
-          <a href="/contact">Contact</a>
+          {pages.slice(1).map((page) => (
+            <a
+              href={page[lang]}
+              aria-current={currentPage === page ? "page" : undefined}
+            >
+              {isEnglish ? page.enLabel : page.esLabel}
+            </a>
+          ))}
+
+          <div class="language-switcher">
+            <a
+              href={currentPage.es}
+              class:list={[{ active: !isEnglish }]}
+              lang="es"
+              hreflang="es"
+              aria-label="Español"
+              aria-current={!isEnglish ? "true" : undefined}
+            >
+              ES
+            </a>
+
+            <span class="language-divider">|</span>
+
+            <a
+              href={currentPage.en}
+              class:list={[{ active: isEnglish }]}
+              lang="en"
+              hreflang="en"
+              aria-label="English"
+              aria-current={isEnglish ? "true" : undefined}
+            >
+              EN
+            </a>
+          </div>
         </div>
       </nav>
     </header>
@@ -26,15 +364,61 @@ const { title = "DACA | Alternative Music Artist" } = Astro.props;
     <slot />
 
     <footer>
-    <div class="social-links">
-      <a href="#" aria-label="Instagram">📷</a>
-     <a href="#" aria-label="TikTok">🎬</a>
-      <a href="#" aria-label="Spotify">🎵</a>
-      <a href="#" aria-label="YouTube">▶️</a>
-      <a href="#" aria-label="Bandcamp">🎧</a>
-    </div>
 
-      <p>© 2026 DACA</p>
+      <p class="footer-label">
+        {isEnglish ? "Follow DACA" : "Sigue a DACA"}
+      </p>
+
+      <div class="social-links">
+
+        {platforms.map((platform) => (
+          platform.url ? (
+            <a
+              class="social-icon"
+              href={platform.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={platform.name}
+              title={platform.name}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d={platform.path}
+                />
+              </svg>
+            </a>
+          ) : (
+            <span
+              class="social-icon disabled"
+              role="img"
+              aria-label={`${platform.name}: ${comingSoon}`}
+              title={`${platform.name}: ${comingSoon}`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d={platform.path}
+                />
+              </svg>
+            </span>
+          )
+        ))}
+
+      </div>
+
+      <p class="copyright">
+        © {new Date().getFullYear()} DACA
+      </p>
+
     </footer>
   </body>
 
@@ -72,6 +456,7 @@ const { title = "DACA | Alternative Music Artist" } = Astro.props;
 
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 24px;
       flex-wrap: wrap;
       justify-content: flex-end;
@@ -82,15 +467,103 @@ const { title = "DACA | Alternative Music Artist" } = Astro.props;
       text-decoration: none;
       font-size: 18px;
       white-space: nowrap;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #d8b98a;
+    }
+
+    .language-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 8px;
+      padding-left: 18px;
+      border-left: 1px solid rgba(216, 185, 138, 0.35);
+    }
+
+    .language-switcher a {
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: #b8ada0;
+    }
+
+    .language-switcher a.active {
+      color: #d8b98a;
+      font-weight: bold;
+    }
+
+    .language-divider {
+      color: #70685e;
+      font-size: 12px;
     }
 
     footer {
-      padding: 40px 48px;
+      padding: 50px 48px;
       color: #b8ada0;
+      text-align: center;
+      border-top: 1px solid rgba(216, 185, 138, 0.12);
     }
 
     a {
       color: #d8b98a;
+    }
+
+    .footer-label {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #d8b98a;
+      margin: 0 0 24px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      color: #d8b98a;
+      text-decoration: none;
+      transition: color 0.3s ease,
+                  transform 0.3s ease;
+    }
+
+    .social-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    a.social-icon:hover {
+      color: #f4efe7;
+      transform: translateY(-3px);
+    }
+
+    a.social-icon:focus-visible {
+      outline: 2px solid #d8b98a;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .social-icon.disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .copyright {
+      font-size: 14px;
+      color: #b8ada0;
+      margin: 0;
     }
 
     @media (max-width: 700px) {
@@ -113,8 +586,26 @@ const { title = "DACA | Alternative Music Artist" } = Astro.props;
         font-size: 15px;
       }
 
+      .language-switcher {
+        margin-left: 0;
+        padding-left: 10px;
+      }
+
+      .language-switcher a {
+        font-size: 12px;
+      }
+
       footer {
-        padding: 32px 24px;
+        padding: 40px 24px;
+      }
+
+      .social-links {
+        gap: 10px;
+      }
+
+      .social-icon svg {
+        width: 24px;
+        height: 24px;
       }
     }
 
@@ -136,24 +627,24 @@ const { title = "DACA | Alternative Music Artist" } = Astro.props;
       .nav-links a {
         font-size: 15px;
       }
+
+      .language-switcher a {
+        font-size: 12px;
+      }
+
+      .social-links {
+        gap: 5px;
+      }
     }
 
-    .social-links {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin-bottom: 20px;
-}
+    @media (prefers-reduced-motion: reduce) {
+      .social-icon {
+        transition: none;
+      }
 
-.social-links a {
-  font-size: 28px;
-  text-decoration: none;
-  color: #f5f1ea;
-  transition: opacity 0.3s ease;
-}
-
-.social-links a:hover {
-  opacity: 0.7;
-}
+      a.social-icon:hover {
+        transform: none;
+      }
+    }
   </style>
 </html>

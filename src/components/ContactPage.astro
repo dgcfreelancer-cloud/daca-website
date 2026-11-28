@@ -1,0 +1,252 @@
+
+---
+const { lang = "es" } = Astro.props;
+
+const content = {
+  es: {
+    label: "Contacto",
+    title: "Conecta con DACA",
+
+    intro: "Para colaboraciones artísticas, presentaciones, entrevistas, propuestas creativas y otras consultas profesionales, puedes ponerte en contacto con el equipo de DACA.",
+
+    teamLabel: "Equipo DACA",
+    emailLabel: "Correo electrónico",
+    button: "Contactar al equipo",
+
+    closing: "Siempre hay espacio para nuevas ideas, encuentros y posibilidades creativas."
+  },
+
+  en: {
+    label: "Contact",
+    title: "Connect with DACA",
+
+    intro: "For artistic collaborations, live performances, interviews, creative proposals, and other professional inquiries, please get in touch with DACA's team.",
+
+    teamLabel: "DACA Team",
+    emailLabel: "Email address",
+    button: "Contact the team",
+
+    closing: "There is always room for new ideas, connections, and creative possibilities."
+  }
+};
+
+const t = lang === "en" ? content.en : content.es;
+const email = "daquidaca@gmail.com";
+---
+
+<main class="contact-page">
+
+  <section class="contact-intro">
+    <p class="section-label">{t.label}</p>
+
+    <h1>{t.title}</h1>
+
+    <p class="intro">{t.intro}</p>
+  </section>
+
+  <section class="contact-card">
+
+    <p class="section-label">{t.teamLabel}</p>
+
+    <div class="gold-line"></div>
+
+    <p class="email-label">{t.emailLabel}</p>
+
+    <a class="email-address" href={`mailto:${email}`}>
+      {email}
+    </a>
+
+    <div class="button-container">
+      <a class="contact-button" href={`mailto:${email}`}>
+        {t.button} ↗
+      </a>
+    </div>
+
+  </section>
+
+  <section class="closing">
+    <p>{t.closing}</p>
+    <span>DACA</span>
+  </section>
+
+</main>
+
+<style>
+  .contact-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 160px 24px 100px;
+  }
+
+  .contact-intro {
+    max-width: 850px;
+    margin-bottom: 70px;
+  }
+
+  .section-label {
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: #d8b98a;
+  }
+
+  h1 {
+    font-size: 90px;
+    font-weight: normal;
+    line-height: 1.05;
+    margin: 20px 0 30px;
+  }
+
+  .intro {
+    font-size: 28px;
+    line-height: 1.7;
+    max-width: 800px;
+  }
+
+  .contact-card {
+    border: 1px solid rgba(216, 185, 138, 0.25);
+    background: linear-gradient(
+      135deg,
+      rgba(216, 185, 138, 0.06),
+      rgba(15, 18, 15, 0)
+    );
+    padding: 60px;
+  }
+
+  .gold-line {
+    width: 65px;
+    height: 1px;
+    background: #d8b98a;
+    margin: 24px 0 40px;
+  }
+
+  .email-label {
+    color: #b8ada0;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .email-address {
+    display: inline-block;
+    color: #f4efe7;
+    font-size: 36px;
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+  }
+
+  .email-address:hover {
+    color: #d8b98a;
+  }
+
+  .button-container {
+    margin-top: 35px;
+  }
+
+  .contact-button {
+    display: inline-block;
+    padding: 16px 28px;
+    border: 1px solid #d8b98a;
+    color: #d8b98a;
+    text-decoration: none;
+    font-size: 18px;
+    transition: background 0.3s ease,
+                color 0.3s ease;
+  }
+
+  .contact-button:hover {
+    background: #d8b98a;
+    color: #0f120f;
+  }
+
+  .contact-button:focus-visible,
+  .email-address:focus-visible {
+    outline: 2px solid #d8b98a;
+    outline-offset: 5px;
+  }
+
+  .closing {
+    text-align: center;
+    padding: 90px 20px 20px;
+  }
+
+  .closing p {
+    font-size: 26px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #b8ada0;
+    max-width: 650px;
+    margin: 0 auto 30px;
+  }
+
+  .closing span {
+    font-size: 13px;
+    letter-spacing: 7px;
+    color: #d8b98a;
+  }
+
+  @media (max-width: 800px) {
+    .contact-page {
+      padding: 140px 24px 80px;
+    }
+
+    h1 {
+      font-size: 62px;
+    }
+
+    .intro {
+      font-size: 24px;
+    }
+
+    .contact-card {
+      padding: 35px;
+    }
+
+    .email-address {
+      font-size: 30px;
+    }
+  }
+
+  @media (max-width: 430px) {
+    h1 {
+      font-size: 44px;
+    }
+
+    .intro {
+      font-size: 21px;
+    }
+
+    .contact-intro {
+      margin-bottom: 40px;
+    }
+
+    .contact-card {
+      padding: 24px;
+    }
+
+    .email-address {
+      font-size: 23px;
+    }
+
+    .contact-button {
+      font-size: 16px;
+      padding: 14px 20px;
+    }
+
+    .closing {
+      padding: 60px 0 20px;
+    }
+
+    .closing p {
+      font-size: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .email-address,
+    .contact-button {
+      transition: none;
+    }
+  }
+</style>

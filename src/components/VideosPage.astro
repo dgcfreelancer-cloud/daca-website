@@ -1,0 +1,264 @@
+
+---
+const { lang = "es" } = Astro.props;
+
+const content = {
+  es: {
+    label: "Vídeos",
+    title: "Más allá del sonido",
+    intro: "Una mirada íntima al universo creativo de DACA, entre instrumentos, melodías y momentos de exploración musical.",
+    sessionLabel: "Sesiones musicales",
+    comingSoon: "Las primeras sesiones llegarán pronto.",
+    closing: "Hay emociones que solo encuentran su voz a través del arte."
+  },
+
+  en: {
+    label: "Videos",
+    title: "Beyond the Sound",
+    intro: "An intimate look into DACA's creative universe, through instruments, melodies, and moments of musical exploration.",
+    sessionLabel: "Music sessions",
+    comingSoon: "The first music sessions are coming soon.",
+    closing: "Some emotions only find their voice through art."
+  }
+};
+
+const t = lang === "en" ? content.en : content.es;
+
+const videos = [];
+---
+
+<main class="videos-page">
+
+  <section class="videos-intro">
+    <p class="section-label">{t.label}</p>
+
+    <h1>{t.title}</h1>
+
+    <p class="intro">{t.intro}</p>
+  </section>
+
+  <section class="sessions">
+
+    <p class="section-label">{t.sessionLabel}</p>
+
+    <div class="gold-line"></div>
+
+    {videos.length > 0 ? (
+      <div class="video-grid">
+        {videos.map((video) => (
+          <article class="video-card">
+
+            <video
+              controls
+              playsinline
+              preload="none"
+              poster={video.poster}
+            >
+              <source src={video.src} type="video/mp4" />
+            </video>
+
+            <div class="video-info">
+              <h2>
+                {lang === "en" ? video.titleEn : video.titleEs}
+              </h2>
+
+              <p>
+                {lang === "en" ? video.descriptionEn : video.descriptionEs}
+              </p>
+            </div>
+
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="placeholder">
+        <span class="play-symbol" aria-hidden="true">▷</span>
+        <p>{t.comingSoon}</p>
+      </div>
+    )}
+
+  </section>
+
+  <section class="closing">
+    <p>{t.closing}</p>
+    <span>DACA</span>
+  </section>
+
+</main>
+
+<style>
+  .videos-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 160px 24px 100px;
+  }
+
+  .videos-intro {
+    max-width: 900px;
+    margin-bottom: 80px;
+  }
+
+  .section-label {
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #d8b98a;
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 90px;
+    font-weight: normal;
+    line-height: 1.05;
+    margin: 20px 0 30px;
+  }
+
+  .intro {
+    font-size: 28px;
+    line-height: 1.6;
+    max-width: 800px;
+  }
+
+  .gold-line {
+    width: 65px;
+    height: 1px;
+    background: #d8b98a;
+    margin: 24px 0 40px;
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .video-card {
+    border: 1px solid rgba(216, 185, 138, 0.2);
+    background: #141814;
+    overflow: hidden;
+  }
+
+  .video-card video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 680px;
+    object-fit: contain;
+    background: #050705;
+  }
+
+  .video-info {
+    padding: 28px;
+  }
+
+  .video-info h2 {
+    font-size: 28px;
+    font-weight: normal;
+    margin: 0 0 16px;
+  }
+
+  .video-info p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #b8ada0;
+  }
+
+  .placeholder {
+    border: 1px solid rgba(216, 185, 138, 0.2);
+    background: linear-gradient(
+      135deg,
+      rgba(216, 185, 138, 0.04),
+      rgba(15, 18, 15, 0)
+    );
+    padding: 100px 30px;
+    text-align: center;
+  }
+
+  .play-symbol {
+    font-size: 64px;
+    color: #d8b98a;
+    font-weight: normal;
+  }
+
+  .placeholder p {
+    font-size: 24px;
+    color: #b8ada0;
+    font-style: italic;
+  }
+
+  .closing {
+    text-align: center;
+    padding: 90px 20px 20px;
+  }
+
+  .closing p {
+    font-size: 26px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #b8ada0;
+    max-width: 650px;
+    margin: 0 auto 30px;
+  }
+
+  .closing span {
+    font-size: 13px;
+    letter-spacing: 7px;
+    color: #d8b98a;
+  }
+
+  @media (max-width: 800px) {
+    .videos-page {
+      padding: 140px 24px 80px;
+    }
+
+    h1 {
+      font-size: 62px;
+    }
+
+    .intro {
+      font-size: 24px;
+    }
+
+    .video-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .videos-intro {
+      margin-bottom: 50px;
+    }
+  }
+
+  @media (max-width: 430px) {
+    h1 {
+      font-size: 44px;
+    }
+
+    .intro {
+      font-size: 21px;
+    }
+
+    .placeholder {
+      padding: 70px 20px;
+    }
+
+    .placeholder p {
+      font-size: 20px;
+    }
+
+    .video-info {
+      padding: 22px;
+    }
+
+    .video-info h2 {
+      font-size: 24px;
+    }
+
+    .closing {
+      padding: 60px 0 20px;
+    }
+
+    .closing p {
+      font-size: 22px;
+    }
+  }
+</style>

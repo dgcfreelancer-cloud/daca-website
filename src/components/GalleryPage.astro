@@ -1,0 +1,502 @@
+
+---
+const { lang = "es" } = Astro.props;
+
+const content = {
+  es: {
+    label: "Universo visual",
+    title: "Galería",
+    intro: "Los lugares, las experiencias y los pequeños detalles que dan forma a mi música. Montañas, ríos, bosques, océanos, silencios y paisajes que continúan enseñándome a escuchar.",
+    close: "Cerrar",
+    previous: "Fotografía anterior",
+    next: "Siguiente fotografía",
+    open: "Ampliar fotografía"
+  },
+
+  en: {
+    label: "Visual world",
+    title: "Gallery",
+    intro: "The places, experiences, and small details that shape my music. Mountains, rivers, forests, oceans, silence, and landscapes that continue to teach me how to listen.",
+    close: "Close",
+    previous: "Previous photograph",
+    next: "Next photograph",
+    open: "Enlarge photograph"
+  }
+};
+
+const t = lang === "en" ? content.en : content.es;
+
+const photos = [
+  {
+    src: "/hero.jpg",
+    es: "Flores silvestres entre montañas",
+    en: "Wildflowers and mountains"
+  },
+  {
+    src: "/gallery/guitar-session.webp",
+    es: "DACA en una sesión de guitarra",
+    en: "DACA during a guitar session"
+  },
+  {
+    src: "/gallery/diving-ocean.webp",
+    es: "Explorando las profundidades del océano",
+    en: "Exploring the depths of the ocean"
+  },
+  {
+    src: "/mushroom.jpg",
+    es: "Hongo rojo en el bosque",
+    en: "Red mushroom on the forest floor"
+  },
+  {
+    src: "/gallery/recording-session.webp",
+    es: "Preparando una sesión de grabación",
+    en: "Preparing a recording session"
+  },
+  {
+    src: "/mountain-valley.jpg",
+    es: "Valle entre montañas y nubes",
+    en: "Mountain valley beneath the clouds"
+  },
+  {
+    src: "/forest-dog.jpg",
+    es: "Perro en un sendero de montaña",
+    en: "Dog on a mountain path"
+  },
+  {
+    src: "/gallery/jungle-beach.webp",
+    es: "Encuentro entre el océano y la selva",
+    en: "Where the ocean meets the jungle"
+  },
+  {
+    src: "/mountain-path.jpg",
+    es: "Entre los paisajes de montaña",
+    en: "Among mountain landscapes"
+  },
+  {
+    src: "/river-canoe.jpg",
+    es: "Canoa sobre un río tranquilo",
+    en: "Canoe on a quiet river"
+  },
+  {
+    src: "/gallery/diving-coral.webp",
+    es: "Exploración del mundo submarino",
+    en: "Exploring the underwater world"
+  },
+  {
+    src: "/sunset-river.jpg",
+    es: "Atardecer sobre el río",
+    en: "Sunset over the river"
+  },
+  {
+    src: "/sacred-rocks.jpg",
+    es: "Rocas sagradas y paisaje selvático",
+    en: "Sacred rocks and jungle landscape"
+  }
+];
+---
+
+<main>
+  <section class="gallery-hero">
+    <p class="section-label">{t.label}</p>
+
+    <h1>{t.title}</h1>
+
+    <p class="intro">{t.intro}</p>
+  </section>
+
+  <section class="gallery-grid">
+    {photos.map((photo, index) => (
+      <button
+        class="gallery-item"
+        type="button"
+        data-index={index}
+        aria-label={`${t.open}: ${photo[lang === "en" ? "en" : "es"]}`}
+      >
+        <img
+          src={photo.src}
+          alt={lang === "en" ? photo.en : photo.es}
+          loading="lazy"
+          decoding="async"
+        />
+
+        <span class="expand-icon" aria-hidden="true">+</span>
+      </button>
+    ))}
+  </section>
+
+  <dialog
+    id="gallery-lightbox"
+    class="lightbox"
+    aria-label={t.title}
+  >
+    <button
+      class="close-button"
+      id="gallery-close"
+      aria-label={t.close}
+      type="button"
+    >
+      ×
+    </button>
+
+    <button
+      class="navigation-button previous"
+      id="gallery-previous"
+      aria-label={t.previous}
+      type="button"
+    >
+      ‹
+    </button>
+
+    <div class="lightbox-content">
+      <img id="gallery-expanded-image" alt="" />
+
+      <p id="gallery-caption"></p>
+
+      <span id="gallery-counter"></span>
+    </div>
+
+    <button
+      class="navigation-button next"
+      id="gallery-next"
+      aria-label={t.next}
+      type="button"
+    >
+      ›
+    </button>
+  </dialog>
+</main>
+
+<script>
+  const items = Array.from(
+    document.querySelectorAll(".gallery-item")
+  );
+
+  const dialog = document.querySelector<HTMLDialogElement>(
+    "#gallery-lightbox"
+  );
+
+  const expandedImage = document.querySelector<HTMLImageElement>(
+    "#gallery-expanded-image"
+  );
+
+  const caption = document.querySelector("#gallery-caption");
+  const counter = document.querySelector("#gallery-counter");
+
+  let currentIndex = 0;
+
+  function showImage(index: number) {
+    if (!items.length || !expandedImage) return;
+
+    currentIndex = (index + items.length) % items.length;
+
+    const image = items[currentIndex].querySelector("img");
+
+    if (!image) return;
+
+    expandedImage.src = image.src;
+    expandedImage.alt = image.alt;
+
+    if (caption) {
+      caption.textContent = image.alt;
+    }
+
+    if (counter) {
+      counter.textContent = `${currentIndex + 1} / ${items.length}`;
+    }
+  }
+
+  items.forEach((item, index) => {
+    item.addEventListener("click", () => {
+      showImage(index);
+
+      if (dialog && !dialog.open) {
+        dialog.showModal();
+      }
+    });
+  });
+
+  document.querySelector("#gallery-close")
+    ?.addEventListener("click", () => {
+      dialog?.close();
+    });
+
+  document.querySelector("#gallery-previous")
+    ?.addEventListener("click", () => {
+      showImage(currentIndex - 1);
+    });
+
+  document.querySelector("#gallery-next")
+    ?.addEventListener("click", () => {
+      showImage(currentIndex + 1);
+    });
+
+  dialog?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showImage(currentIndex - 1);
+    }
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showImage(currentIndex + 1);
+    }
+  });
+
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+</script>
+
+<style>
+  .gallery-hero {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 160px 24px 80px;
+  }
+
+  .section-label {
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: #d8b98a;
+  }
+
+  h1 {
+    font-size: 90px;
+    font-weight: normal;
+    margin: 10px 0 24px;
+  }
+
+  .intro {
+    font-size: 26px;
+    line-height: 1.7;
+    max-width: 800px;
+  }
+
+  .gallery-grid {
+    max-width: 1500px;
+    margin: 0 auto;
+    columns: 3;
+    column-gap: 20px;
+    padding: 0 24px 120px;
+  }
+
+  .gallery-item {
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: 0 0 20px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #151914;
+    cursor: zoom-in;
+    break-inside: avoid;
+  }
+
+  .gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s ease,
+                filter 0.5s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.035);
+    filter: brightness(0.85);
+  }
+
+  .expand-icon {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 50%;
+    background: rgba(0,0,0,.25);
+    color: #fff;
+    font-size: 24px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .gallery-item:hover .expand-icon,
+  .gallery-item:focus-visible .expand-icon {
+    opacity: 1;
+  }
+
+  .gallery-item:focus-visible {
+    outline: 2px solid #d8b98a;
+    outline-offset: 4px;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: rgba(5, 7, 5, 0.97);
+    color: #f4efe7;
+    box-sizing: border-box;
+  }
+
+  .lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox::backdrop {
+    background: #050705;
+  }
+
+  .lightbox-content {
+    width: 85%;
+    max-width: 1200px;
+    text-align: center;
+  }
+
+  .lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  #gallery-caption {
+    font-size: 18px;
+    margin: 18px 0 10px;
+  }
+
+  #gallery-counter {
+    color: #d8b98a;
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .close-button,
+  .navigation-button {
+    position: absolute;
+    z-index: 2;
+    border: none;
+    background: transparent;
+    color: #f4efe7;
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .close-button {
+    top: 20px;
+    right: 24px;
+    font-size: 44px;
+  }
+
+  .navigation-button {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 56px;
+  }
+
+  .previous {
+    left: 20px;
+  }
+
+  .next {
+    right: 20px;
+  }
+
+  .close-button:hover,
+  .navigation-button:hover {
+    color: #d8b98a;
+  }
+
+  @media (max-width: 900px) {
+    .gallery-grid {
+      columns: 2;
+    }
+
+    h1 {
+      font-size: 60px;
+    }
+
+    .intro {
+      font-size: 23px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gallery-grid {
+      columns: 1;
+      padding: 0 20px 80px;
+    }
+
+    .gallery-hero {
+      padding: 140px 24px 50px;
+    }
+
+    h1 {
+      font-size: 52px;
+    }
+
+    .intro {
+      font-size: 21px;
+    }
+
+    .lightbox-content {
+      width: 78%;
+    }
+
+    .lightbox-content img {
+      max-height: 72vh;
+    }
+
+    .previous {
+      left: 0;
+    }
+
+    .next {
+      right: 0;
+    }
+
+    .navigation-button {
+      font-size: 42px;
+    }
+
+    #gallery-caption {
+      font-size: 15px;
+    }
+  }
+
+  @media (hover: none) {
+    .expand-icon {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-item img,
+    .expand-icon {
+      transition: none;
+    }
+
+    .gallery-item:hover img {
+      transform: none;
+    }
+  }
+</style>
