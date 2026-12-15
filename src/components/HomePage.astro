@@ -55,19 +55,15 @@ const t = lang === "en" ? content.en : content.es;
 
     <video
       class="hero-video"
+      src="/hero.MP4"
+      autoplay
       muted
       loop
       playsinline
-      preload="none"
-      poster="/hero.jpg"
+      preload="auto"
       aria-hidden="true"
       disablepictureinpicture
-    >
-      <source
-        data-src="/hero.MP4"
-        type="video/mp4"
-      />
-    </video>
+    ></video>
 
     <div class="hero-overlay"></div>
 
@@ -122,18 +118,21 @@ const t = lang === "en" ? content.en : content.es;
       src="/mushroom.jpg"
       alt={t.mushroomAlt}
       loading="lazy"
+      decoding="async"
     />
 
     <img
       src="/mountain-valley.jpg"
       alt={t.mountainAlt}
       loading="lazy"
+      decoding="async"
     />
 
     <img
       src="/river-canoe.jpg"
       alt={t.canoeAlt}
       loading="lazy"
+      decoding="async"
     />
 
   </section>
@@ -144,6 +143,7 @@ const t = lang === "en" ? content.en : content.es;
       src="/sunset-river.jpg"
       alt={t.sunsetAlt}
       loading="lazy"
+      decoding="async"
     />
 
     <div>
@@ -179,11 +179,9 @@ const t = lang === "en" ? content.en : content.es;
 
   if (video && toggle) {
 
-    const source = video.querySelector("source");
     const symbol = toggle.querySelector("span");
 
     const updateButton = () => {
-
       const label = video.paused
         ? toggle.dataset.playLabel
         : toggle.dataset.pauseLabel;
@@ -196,66 +194,52 @@ const t = lang === "en" ? content.en : content.es;
         toggle.setAttribute("aria-label", label);
         toggle.setAttribute("title", label);
       }
-
     };
 
-    const startVideo = async () => {
-
+    const respectMotionPreference = () => {
       if (reducedMotion.matches) {
+        video.autoplay = false;
         video.pause();
         toggle.hidden = true;
-        return;
+      } else {
+        video.autoplay = true;
+        toggle.hidden = false;
+        video.play().catch(() => {
+          updateButton();
+        });
       }
-
-      if (source && !source.getAttribute("src")) {
-
-        const videoUrl = source.dataset.src;
-
-        if (videoUrl) {
-          source.setAttribute("src", videoUrl);
-          video.load();
-        }
-
-      }
-
-      video.muted = true;
-
-      try {
-        await video.play();
-      } catch {
-        // Keep the fallback image if autoplay is blocked.
-      }
-
-      toggle.hidden = false;
-      updateButton();
-
     };
 
+    video.muted = true;
+
     toggle.addEventListener("click", async () => {
-
       if (video.paused) {
-
         try {
           await video.play();
         } catch {
-          // Keep the fallback image if playback fails.
+          updateButton();
         }
-
       } else {
         video.pause();
       }
 
       updateButton();
-
     });
 
     video.addEventListener("play", updateButton);
     video.addEventListener("pause", updateButton);
 
-    reducedMotion.addEventListener("change", startVideo);
+    video.addEventListener("error", () => {
+      toggle.hidden = true;
+    });
 
-    startVideo();
+    reducedMotion.addEventListener(
+      "change",
+      respectMotionPreference
+    );
 
+    respectMotionPreference();
+    updateButton();
   }
 </script>
 
@@ -267,11 +251,7 @@ const t = lang === "en" ? content.en : content.es;
     overflow: hidden;
 
     min-height: 100vh;
-
     background-color: #0f120f;
-    background-image: url("/hero.jpg");
-    background-size: cover;
-    background-position: center;
 
     display: flex;
     align-items: center;

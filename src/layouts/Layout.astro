@@ -105,15 +105,6 @@ const englishUrl = new URL(
   siteUrl
 ).href;
 
-const socialImage = new URL(
-  "/hero.jpg",
-  siteUrl
-).href;
-
-const socialImageAlt = isEnglish
-  ? "Wildflowers and mountains from DACA's visual universe"
-  : "Flores silvestres y montañas del universo visual de DACA";
-
 const artistDescription = isEnglish
   ? pages[0].enDescription
   : pages[0].esDescription;
@@ -255,15 +246,7 @@ const platforms = [
       content={canonicalUrl}
     />
 
-    <meta
-      property="og:image"
-      content={socialImage}
-    />
 
-    <meta
-      property="og:image:alt"
-      content={socialImageAlt}
-    />
 
     <meta
       property="og:locale"
@@ -279,7 +262,7 @@ const platforms = [
 
     <meta
       name="twitter:card"
-      content="summary_large_image"
+      content="summary"
     />
 
     <meta
@@ -292,15 +275,7 @@ const platforms = [
       content={description}
     />
 
-    <meta
-      name="twitter:image"
-      content={socialImage}
-    />
 
-    <meta
-      name="twitter:image:alt"
-      content={socialImageAlt}
-    />
 
     <!-- Artist structured data -->
 
