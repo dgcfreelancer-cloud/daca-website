@@ -4,212 +4,321 @@ const { lang = "es" } = Astro.props;
 
 const content = {
   es: {
-    label: "Música",
-    title: "Próximamente",
-    intro: "Las primeras creaciones sonoras de DACA están tomando forma.",
-
-    releaseLabel: "Primeros lanzamientos",
-    releaseTitle: "El comienzo de un universo sonoro.",
-
-    description: "Composiciones de música alternativa inspiradas en los ríos, los bosques, los sueños, la memoria y los paisajes colombianos.",
-
-    platforms: "Pronto podrás descubrir la música de DACA en Spotify, YouTube, Bandcamp y otras plataformas digitales.",
-
-    closing: "Música que nace de lo íntimo y encuentra su camino hacia los demás."
+    label: "El universo sonoro de DACA",
+    title: "Música",
+    intro: "Explora el universo musical de DACA en tu plataforma favorita.",
+    spotify: "Escuchar",
+    apple: "Escuchar",
+    youtube: "Explorar",
+    videoLabel: "Más allá del sonido",
+    videoTitle: "Un vistazo al universo musical de DACA.",
+    videoText: "Descubre fragmentos musicales, interpretaciones y momentos del proceso creativo.",
+    videoButton: "Explorar vídeos",
+    videoUrl: "/videos"
   },
 
   en: {
-    label: "Music",
-    title: "Coming Soon",
-    intro: "The first sonic creations of DACA are taking shape.",
-
-    releaseLabel: "First releases",
-    releaseTitle: "The beginning of a sonic universe.",
-
-    description: "Alternative music compositions inspired by rivers, forests, dreams, memory, and the Colombian landscape.",
-
-    platforms: "Soon, you will be able to discover DACA's music on Spotify, YouTube, Bandcamp, and other digital platforms.",
-
-    closing: "Music born from within, finding its way to others."
+    label: "The sonic world of DACA",
+    title: "Music",
+    intro: "Explore DACA's musical universe on your favorite platform.",
+    spotify: "Listen",
+    apple: "Listen",
+    youtube: "Explore",
+    videoLabel: "Beyond the sound",
+    videoTitle: "A glimpse into DACA's musical universe.",
+    videoText: "Discover musical snippets, performances and moments from the creative process.",
+    videoButton: "Explore videos",
+    videoUrl: "/en/videos"
   }
 };
 
 const t = lang === "en" ? content.en : content.es;
+
+const links = {
+  spotify: "https://open.spotify.com/artist/0GaTJPSEPyr8ZxYjUCpFTN",
+  apple: "https://music.apple.com/us/artist/daca/6839223533",
+  youtube: "https://www.youtube.com/channel/UC2euUTYucusNlK63N9Il0XA"
+};
 ---
 
 <main class="music-page">
 
   <section class="music-intro">
-    <p class="section-label">{t.label}</p>
+
+    <p class="eyebrow">{t.label}</p>
 
     <h1>{t.title}</h1>
 
-    <p class="intro">{t.intro}</p>
-  </section>
-
-  <section class="release-card">
-
-    <p class="section-label">{t.releaseLabel}</p>
-
-    <h2>{t.releaseTitle}</h2>
-
-    <div class="gold-line"></div>
-
-    <p>{t.description}</p>
-
-    <p>{t.platforms}</p>
+    <p class="intro-text">{t.intro}</p>
 
   </section>
 
-  <section class="closing">
-    <p>{t.closing}</p>
-    <span>DACA</span>
+  <section class="platform-grid">
+
+    <a
+      class="platform-card"
+      href={links.spotify}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.83-1.73-6.39-2.12-10.59-1.16a.75.75 0 1 1-.33-1.46c4.6-1.05 8.54-.6 11.7 1.33.35.22.46.68.25 1.04zm1.47-3.28a.94.94 0 0 1-1.29.31c-3.24-1.99-8.18-2.57-12.01-1.4a.94.94 0 1 1-.55-1.8c4.38-1.33 9.82-.69 13.54 1.6.44.27.58.85.31 1.29zm.13-3.42C15.21 8.29 8.79 8.08 5.07 9.21a1.12 1.12 0 0 1-.65-2.15c4.27-1.3 11.36-1.04 15.83 1.61a1.12 1.12 0 0 1-1.15 1.93z"/>
+      </svg>
+
+      <h2>Spotify</h2>
+
+      <span>{t.spotify} ↗</span>
+
+    </a>
+
+    <a
+      class="platform-card"
+      href={links.apple}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M21 3v13.5a3.5 3.5 0 1 1-2-3.16V7L9 9v10.5a3.5 3.5 0 1 1-2-3.16V6l14-3z"/>
+      </svg>
+
+      <h2>Apple Music</h2>
+
+      <span>{t.apple} ↗</span>
+
+    </a>
+
+    <a
+      class="platform-card"
+      href={links.youtube}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+      </svg>
+
+      <h2>YouTube</h2>
+
+      <span>{t.youtube} ↗</span>
+
+    </a>
+
+  </section>
+
+  <section class="video-section">
+
+    <p class="eyebrow">{t.videoLabel}</p>
+
+    <h2>{t.videoTitle}</h2>
+
+    <p class="video-text">{t.videoText}</p>
+
+    <a class="video-button" href={t.videoUrl}>
+      {t.videoButton} →
+    </a>
+
   </section>
 
 </main>
 
 <style>
+
   .music-page {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 160px 24px 100px;
+    padding: 140px 48px 100px;
   }
 
   .music-intro {
-    margin-bottom: 70px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px;
   }
 
-  .section-label {
+  .eyebrow {
+    color: #d8b98a;
+    font-size: 12px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: #d8b98a;
-    font-size: 14px;
-  }
-
-  h1 {
-    font-size: 90px;
-    line-height: 1.05;
-    font-weight: normal;
-    margin: 20px 0 30px;
-  }
-
-  .intro {
-    font-size: 28px;
-    line-height: 1.6;
-    max-width: 750px;
-  }
-
-  .release-card {
-    border: 1px solid rgba(216, 185, 138, 0.25);
-    background: linear-gradient(
-      135deg,
-      rgba(216, 185, 138, 0.06),
-      rgba(15, 18, 15, 0)
-    );
-    padding: 60px;
-  }
-
-  .release-card h2 {
-    font-size: 42px;
-    font-weight: normal;
-    line-height: 1.2;
-    margin: 24px 0;
-  }
-
-  .release-card p {
-    font-size: 22px;
     line-height: 1.7;
   }
 
-  .release-card .section-label {
-    font-size: 13px;
+  h1 {
+    font-size: clamp(64px, 9vw, 110px);
+    font-weight: normal;
+    line-height: 1.1;
+    margin: 20px 0;
   }
 
-  .gold-line {
-    width: 65px;
-    height: 1px;
-    background: #d8b98a;
-    margin: 30px 0;
-  }
-
-  .closing {
-    text-align: center;
-    padding: 90px 20px 20px;
-  }
-
-  .closing p {
-    font-size: 26px;
-    font-style: italic;
-    line-height: 1.6;
+  .intro-text {
+    font-size: 22px;
+    line-height: 1.7;
     color: #b8ada0;
-    max-width: 650px;
-    margin: 0 auto 30px;
+    max-width: 600px;
+    margin: 0 auto;
   }
 
-  .closing span {
-    font-size: 13px;
-    letter-spacing: 7px;
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .platform-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 200px;
+    padding: 30px 20px;
+
+    border: 1px solid rgba(216, 185, 138, 0.25);
+    background: rgba(216, 185, 138, 0.025);
+
+    color: #f4efe7;
+    text-decoration: none;
+
+    transition: background 0.3s ease,
+                border-color 0.3s ease,
+                transform 0.3s ease;
+  }
+
+  .platform-card:hover {
+    background: rgba(216, 185, 138, 0.08);
+    border-color: #d8b98a;
+    transform: translateY(-4px);
+  }
+
+  .platform-card svg {
+    width: 40px;
+    height: 40px;
     color: #d8b98a;
   }
 
-  @media (max-width: 800px) {
-    .music-page {
-      padding: 140px 24px 80px;
-    }
-
-    h1 {
-      font-size: 62px;
-    }
-
-    .intro {
-      font-size: 24px;
-    }
-
-    .release-card {
-      padding: 32px;
-    }
-
-    .release-card h2 {
-      font-size: 34px;
-    }
-
-    .release-card p {
-      font-size: 20px;
-    }
+  .platform-card h2 {
+    font-size: 26px;
+    font-weight: normal;
+    margin: 24px 0 12px;
   }
 
-  @media (max-width: 430px) {
-    h1 {
-      font-size: 44px;
-      overflow-wrap: anywhere;
-    }
+  .platform-card span {
+    font-size: 15px;
+    color: #b8ada0;
+  }
 
-    .intro {
-      font-size: 21px;
+  .video-section {
+    text-align: center;
+    margin-top: 90px;
+    padding: 70px 0 20px;
+
+    border-top: 1px solid rgba(216, 185, 138, 0.2);
+  }
+
+  .video-section h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: normal;
+    line-height: 1.3;
+
+    max-width: 700px;
+    margin: 20px auto;
+  }
+
+  .video-text {
+    font-size: 20px;
+    color: #b8ada0;
+    line-height: 1.7;
+
+    max-width: 600px;
+    margin: 0 auto 30px;
+  }
+
+  .video-button {
+    display: inline-block;
+
+    padding: 15px 28px;
+
+    border: 1px solid #d8b98a;
+
+    color: #d8b98a;
+    text-decoration: none;
+
+    transition: background 0.3s ease,
+                color 0.3s ease;
+  }
+
+  .video-button:hover {
+    background: #d8b98a;
+    color: #0f120f;
+  }
+
+  .platform-card:focus-visible,
+  .video-button:focus-visible {
+    outline: 2px solid #d8b98a;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 800px) {
+
+    .music-page {
+      padding: 120px 24px 70px;
     }
 
     .music-intro {
       margin-bottom: 40px;
     }
 
-    .release-card {
-      padding: 24px;
+    .intro-text {
+      font-size: 20px;
     }
 
-    .release-card h2 {
-      font-size: 29px;
+    .platform-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
     }
 
-    .release-card p {
+    .platform-card {
+      min-height: 140px;
+      padding: 25px 20px;
+    }
+
+    .video-section {
+      margin-top: 60px;
+      padding-top: 50px;
+    }
+
+    .video-text {
       font-size: 18px;
     }
 
-    .closing {
-      padding: 60px 0 20px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .platform-card,
+    .video-button {
+      transition: none;
     }
 
-    .closing p {
-      font-size: 22px;
+    .platform-card:hover {
+      transform: none;
     }
+
   }
+
 </style>
